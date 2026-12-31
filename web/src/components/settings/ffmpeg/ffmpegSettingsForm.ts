@@ -21,6 +21,7 @@ export type FfmpegSettingsFormValues = {
   };
   subtitles: {
     enableSubtitleExtraction: boolean;
+    subtitleForceStyle: string;
   };
 };
 
@@ -63,6 +64,7 @@ export function toFfmpegFormValues(
     },
     subtitles: {
       enableSubtitleExtraction: settings.enableSubtitleExtraction,
+      subtitleForceStyle: settings.subtitleForceStyle,
     },
   };
 }
@@ -84,6 +86,7 @@ export function toFfmpegSettings(
     logLevel: values.logging.logLevel,
     fileLogRetentionCount: values.logging.fileLogRetentionCount,
     enableSubtitleExtraction: values.subtitles.enableSubtitleExtraction,
+    subtitleForceStyle: values.subtitles.subtitleForceStyle,
   };
 }
 
@@ -112,7 +115,9 @@ export function differsFromFfmpegDefaults(
     values.logging.fileLogRetentionCount !==
       defaultFfmpegFormValues.logging.fileLogRetentionCount ||
     values.subtitles.enableSubtitleExtraction !==
-      defaultFfmpegFormValues.subtitles.enableSubtitleExtraction
+      defaultFfmpegFormValues.subtitles.enableSubtitleExtraction ||
+    values.subtitles.subtitleForceStyle !==
+      defaultFfmpegFormValues.subtitles.subtitleForceStyle
   );
 }
 

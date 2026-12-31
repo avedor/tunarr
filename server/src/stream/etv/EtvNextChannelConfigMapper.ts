@@ -35,6 +35,7 @@ export type MappedFfmpegSettings = Readonly<
     | 'deinterlaceFilter'
     | 'enableFileLogging'
     | 'transcodeDirectory'
+    | 'subtitleForceStyle'
   >
 >;
 
@@ -474,6 +475,9 @@ export function toChannelConfig({
       },
       subtitle: {
         mode: subtitleMode,
+        ...(isNonEmptyString(ffmpegSettings.subtitleForceStyle.trim())
+          ? { force_style: ffmpegSettings.subtitleForceStyle.trim() }
+          : {}),
       },
     },
     playout: {

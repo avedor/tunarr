@@ -107,6 +107,7 @@ describe('differsFromFfmpegDefaults', () => {
     ['log level', (v) => (v.logging.logLevel = 'trace')],
     ['retention', (v) => (v.logging.fileLogRetentionCount = 3)],
     ['subtitles', (v) => (v.subtitles.enableSubtitleExtraction = true)],
+    ['subtitle style', (v) => (v.subtitles.subtitleForceStyle = 'FontSize=20')],
   ])('counts a changed %s', (_, patch) => {
     expect(differsFromFfmpegDefaults(withValues(patch), true)).toBe(true);
   });

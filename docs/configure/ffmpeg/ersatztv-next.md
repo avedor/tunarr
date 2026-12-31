@@ -90,6 +90,7 @@ The channel's stream selection profile picks the audio and subtitle tracks, the 
 - **Subtitles** play only when the profile's matched rule selects one.
 - **Image subtitles** (PGS, DVD) are always burned into the picture on transcoded channels, and skipped on **HLS Direct v2** channels.
 - **Text subtitles** depend on the sidecar subtitles feature in **Settings > Features**. With it on, they become a WebVTT track that players can toggle (including on **HLS Direct v2** channels). With it off, they are burned in on transcoded channels when they come from a separate file (embedded text subtitles are skipped), and omitted on **HLS Direct v2** channels.
+- **Burned text subtitle style** can be overridden under **Settings > FFmpeg > Subtitles** with an ASS `force_style` string (for example, `FontName=Arial,FontSize=24`). This applies only to the ErsatzTV next backend, only when it burns text subtitles (sidecar subtitles off), and not to image subtitles.
 - **A file with no audio** plays with silence, so the channel keeps its audio track.
 
 ## Watermarks

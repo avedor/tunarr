@@ -249,6 +249,32 @@ describe('toChannelConfig', () => {
     expect(config.normalization.subtitle?.mode).toBe('convert');
   });
 
+  test('forwards subtitle force_style when set', () => {
+    const { config } = map(
+      {},
+      { subtitleForceStyle: 'FontName=Arial,FontSize=24' },
+    );
+
+    expect(config.normalization.subtitle).toEqual({
+      mode: 'burn',
+      force_style: 'FontName=Arial,FontSize=24',
+    });
+  });
+
+  test('omits subtitle force_style when unset or blank', () => {
+    expect(
+      map({}, { subtitleForceStyle: '' }).config.normalization.subtitle,
+    ).toEqual({
+      mode: 'burn',
+    });
+    expect(
+      map({}, { subtitleForceStyle: '   ' }).config.normalization.subtitle,
+    ).toEqual({
+      mode: 'burn',
+    });
+    expect(map().config.normalization.subtitle?.force_style).toBeUndefined();
+  });
+
   test('asks the backend to burn the failure reason into frame unless the screen is blank', () => {
     expect(map({ errorScreen: 'pic' }).config.fallback?.show_error).toBe(true);
     expect(map({ errorScreen: 'blank' }).config.fallback?.show_error).toBe(

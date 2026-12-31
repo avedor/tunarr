@@ -543,6 +543,40 @@ export const FfmpegSettingsView = ({
                 </FieldRow>
               )}
             </form.Field>
+
+            <form.Field name="subtitles.subtitleForceStyle">
+              {(field) => (
+                <FieldRow
+                  label={<Trans>Burned subtitle style (ErsatzTV next)</Trans>}
+                  help={
+                    <Trans>
+                      Optional ASS style overrides passed to FFmpeg's{' '}
+                      <MonoText>subtitles</MonoText> filter as{' '}
+                      <MonoText>force_style</MonoText> when the ErsatzTV next
+                      backend burns text subtitles (WebVTT sidecar subtitles
+                      off). Leave blank for the default style. Example:{' '}
+                      <MonoText>FontName=Arial,FontSize=24</MonoText>. Image
+                      subtitles (PGS/DVD) are not affected.
+                    </Trans>
+                  }
+                  changed={status.isChanged('subtitles.subtitleForceStyle')}
+                >
+                  {(ids) => (
+                    <TextField
+                      id={ids.controlId}
+                      fullWidth
+                      value={field.state.value}
+                      onChange={(e) => field.handleChange(e.target.value)}
+                      onBlur={field.handleBlur}
+                      placeholder={t`FontName=Arial,FontSize=24`}
+                      slotProps={{
+                        htmlInput: { 'aria-describedby': ids.helpId },
+                      }}
+                    />
+                  )}
+                </FieldRow>
+              )}
+            </form.Field>
           </FormSection>
         </SectionPanel>
 

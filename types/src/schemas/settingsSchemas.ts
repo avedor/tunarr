@@ -112,6 +112,12 @@ export const FfmpegSettingsSchema = z.object({
     .default('none'),
   hlsDirectOutputFormat: z.enum(['mkv', 'mpegts', 'mp4']).default('mpegts'),
   enableSubtitleExtraction: z.boolean().optional().default(false),
+  /**
+   * ASS/SSA style overrides passed to FFmpeg's `subtitles` filter as
+   * `force_style` when burning text subtitles on the ErsatzTV next backend.
+   * Empty/unset means no override.
+   */
+  subtitleForceStyle: z.string().default(''),
 });
 
 // .github/scripts/pr-policy.cjs matches this name to detect new media sources.
